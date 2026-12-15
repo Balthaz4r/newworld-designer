@@ -1,0 +1,53 @@
+{
+  "pages": [
+    {
+      "id": "a",
+      "title": "A",
+      "bg": "#111",
+      "content": [
+        {
+          "type": "image",
+          "url": "data:image/png;base64,AA==",
+          "width": 50,
+          "x": 20,
+          "y": 30,
+          "height": 200,
+          "fit": "cover",
+          "objectPosition": "right center"
+        }
+      ],
+      "indicator": {
+        "enabled": true
+      },
+      "backgroundImage": "",
+      "showHud": false
+    }
+  ],
+  "links": [
+    {
+      "from": "a",
+      "to": "b",
+      "direction": "down"
+    },
+    {
+      "from": "c",
+      "to": "a",
+      "direction": "up"
+    }
+  ],
+  "home": "a",
+  "hud": {
+    "back": true,
+    "home": true,
+    "arrows": true,
+    "swipe": false
+  },
+  "theme": "#111",
+  "background": "#111",
+  "description": "",
+  "appName": "Test",
+  "shortName": "Test",
+  "projectName": "Test",
+  "pageWidth": 1080,
+  "pageHeight": 1920
+}

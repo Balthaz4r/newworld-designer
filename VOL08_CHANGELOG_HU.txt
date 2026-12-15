@@ -1,0 +1,22 @@
+NEWWORLD DESIGNER – VOL08
+
+Kiindulási alap: VOL07. A projekt szerkezete és a korábban működő vászon-, node-, kapcsolat-, modul- és projektkezelési megoldások megmaradtak.
+
+VOL08 módosítások:
+1. A jobb oldali szerkesztőpanel fő szekciói natív, összecsukható panelek lettek: Oldal tulajdonságai, Oldalelemek, Kapcsolatok, HUD, Modul részletei.
+2. Az Alsó irányindikátor beállításai külön összecsukható alpanelbe kerültek.
+3. Projekt-szintű képarány és vászonméret választható: 9:16, 3:4, 2:3, 1:1, 16:9 vagy egyedi szélesség/magasság. A beállítás minden oldalra közös.
+4. A mobil-előnézet a projekt képarányához igazítja az eszközkeretet. Az előnézeti oldal nem görgethető; egy képernyőnyi munkaterületet mutat.
+5. Kép/GIF/videó elemeknél külön állítható a szélesség, magasság, X és Y pozíció, illesztés (contain/cover/fill), valamint a képen belüli pozíció.
+6. Az új média-geometriai beállítások az előnézetben és az exportált PWA-ban is érvényesülnek.
+7. A továbbhaladási indikátor 50%-os alap-átlátszóságot kapott; a korábbi oldalhoz visszamutató jelzés külön piros, felfelé mutató indikátorként jelenik meg.
+8. Az exportált PWA-ban is megszűnt az oldal görgetése, és a régi indikátorok navigációkor eltávolításra kerülnek.
+
+Ellenőrzések:
+- Minden js/*.js fájl node --check ellenőrzése sikeres.
+- index.html HTML parser ellenőrzése sikeres.
+- Az export.js által generált PWA ZIP létrehozását és a kinyert runtime JavaScript node --check ellenőrzését elvégeztem.
+- A teljes böngészős, interaktív kézi teszt nem futott végig, ezért azt nem állítom késznek.
+
+Megjegyzés:
+A képek pozíciója jelenleg százalékos X/Y mezőkkel állítható. Közvetlen egérrel történő húzás/átméretezés a vásznon még nincs beépítve.

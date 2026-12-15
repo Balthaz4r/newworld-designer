@@ -1,7 +1,5 @@
-# NewWorld Designer · VOL07
+# NewWorld Designer VOL08
 
-A VOL06 folytatása. A kiadás a teljes oldalas háttérképet, az önálló alsó irányindikátort, az oldalanként kapcsolható navigációs HUD-ot és a VOL07 fejlécverziót adja hozzá.
+VOL07-re épülő módosított kiadás. A csomag teljes projektmappát tartalmaz.
 
-Indítás: a mappa `index.html` fájlját helyi webszerveren vagy GitHub Pages-en keresztül nyisd meg.
-
-Részletes változások: `VOL07_CHANGELOG_HU.txt`.
+Nyisd meg az `index.html` fájlt helyi HTTP szerveren vagy HTTPS tárhelyen. A részletes változáslista a `VOL08_CHANGELOG_HU.txt` fájlban található.

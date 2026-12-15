@@ -1,0 +1,11 @@
+{
+  "name": "Test",
+  "short_name": "Test",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111",
+  "theme_color": "#111",
+  "description": "",
+  "icons": []
+}

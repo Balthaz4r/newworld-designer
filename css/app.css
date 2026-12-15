@@ -27,3 +27,26 @@
 @keyframes guideBarPulse{0%,100%{opacity:.68;filter:brightness(.92)}50%{opacity:1;filter:brightness(1.25);box-shadow:0 0 26px color-mix(in srgb,var(--guide-color,#55e99b) 70%,transparent)}}
 #pageProperties h3{font-size:11px;letter-spacing:.7px;color:#c5d0e0;margin:12px 0 6px}
 #pageProperties hr{border:0;border-top:1px solid #3c485b;margin:12px 0}
+
+/* VOL08: collapsible inspector, project aspect ratio, fixed-screen pages and editable media placement */
+.inspector-section{border-bottom:1px solid #354052;padding:0 0 10px;margin:0 0 10px;min-width:0}
+.inspector-section>summary{list-style:none;cursor:pointer;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#c5d0e0;padding:9px 2px;user-select:none}
+.inspector-section>summary::-webkit-details-marker{display:none}
+.inspector-section>summary:after{content:'＋';float:right;color:#9eacc1}
+.inspector-section[open]>summary:after{content:'−'}
+.size-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.size-pair label{min-width:0}
+.size-pair input{min-width:0;width:100%}
+#pageWidth:disabled,#pageHeight:disabled{opacity:.55}
+.runtime-page{height:100%;min-height:0;overflow:hidden!important;padding:0!important}
+.preview-content{overflow:hidden!important}
+.device{height:auto;max-height:85vh;overflow:hidden}
+.direction-guide-bar{opacity:.5!important}
+.direction-guide-bar.reverse-guide{clip-path:polygon(0 62%,50% 0,100% 62%,100% 100%,50% 38%,0 100%);background:var(--guide-color,#f06470)!important;box-shadow:0 0 18px color-mix(in srgb,var(--guide-color,#f06470) 45%,transparent)}
+.direction-guide-bar.no-animation{animation:none}
+@media(max-width:1050px){.right{overflow:auto}}
+
+.sub-inspector{border-top:1px solid #3c485b;margin-top:12px;padding-top:6px}
+.sub-inspector>summary{list-style:none;cursor:pointer;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#b9c7dc;padding:7px 0}
+.sub-inspector>summary::-webkit-details-marker{display:none}
+.sub-inspector>summary:after{content:'＋';float:right}.sub-inspector[open]>summary:after{content:'−'}

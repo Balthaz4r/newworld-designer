@@ -7,7 +7,7 @@
 </head>
 <body>
 <header class="bar">
- <div class="logo">NEW<span>WORLD</span><small> DESIGNER · VOL07</small></div>
+ <div class="logo">NEW<span>WORLD</span><small> DESIGNER · VOL08</small></div>
  <div class="tools">
   <button id="newPage" class="accent">＋ Oldal</button><button id="connect">Kapcsolat</button>
   <button id="undo" title="Visszavonás">↶</button><button id="redo" title="Újra">↷</button>
@@ -28,14 +28,14 @@
    <button data-element="button">Gomb</button><button data-element="divider">Elválasztó</button>
   </div><label class="upload">Médiafájlok feltöltése<input id="assetUpload" type="file" accept="image/*,video/*" multiple></label></section>
   <section><h2>PWA beállítások</h2>
+   <label>Projekt képaránya<select id="pageRatio"><option value="9:16">9:16 · Álló mobil</option><option value="3:4">3:4 · Álló</option><option value="2:3">2:3 · Álló</option><option value="1:1">1:1 · Négyzet</option><option value="16:9">16:9 · Fekvő</option><option value="custom">Egyedi méret</option></select></label><div class="size-pair"><label>Szélesség (px)<input id="pageWidth" type="number" min="240" max="7680" step="1"></label><label>Magasság (px)<input id="pageHeight" type="number" min="240" max="7680" step="1"></label></div>
    <label>Projekt neve<input id="projectName"></label><label>Alkalmazás neve<input id="appName"></label>
    <label>Rövid név<input id="shortName"></label><label>Leírás<textarea id="description"></textarea></label>
    <label>Téma színe<input id="theme" type="color"></label><label>Háttérszín<input id="background" type="color"></label>
   </section>
   <section><h2>Modultár</h2><div id="moduleList" class="module-list"></div>
    <label class="upload">Modul telepítése (.json)<input id="moduleUpload" type="file" accept=".json,application/json"></label>
-   <p class="note">Modulok külön JSON-fájlokként telepíthetők, a Designer módosítása nélkül.</p>
-  </section>
+   <p class="note">Modulok külön JSON-fájlokként telepíthetők, a Designer módosítása nélkül.</p></section>
  </aside>
  <main id="stage" class="stage">
   <div id="world"><svg id="wires"></svg><div id="nodes"></div></div>
@@ -43,17 +43,17 @@
   <div class="stage-hint">Node-ok összekötéséhez válaszd a Kapcsolat módot, majd kattints két oldalra.</div>
  </main>
  <aside class="right">
-  <section><h2>Oldal tulajdonságai</h2><div id="pageProperties" class="empty">Válassz ki egy node-ot.</div></section>
-  <section><h2>Oldalelemek</h2><div id="elementProperties" class="empty">Itt szerkesztheted a kiválasztott oldal tartalmát.</div></section>
-  <section><h2>Kapcsolatok</h2><div id="connectionsList" class="empty">Nincs kiválasztott oldal.</div></section>
-  <section><h2>HUD</h2>
+  <details class="inspector-section" open><summary>Oldal tulajdonságai</summary><div id="pageProperties" class="empty">Válassz ki egy node-ot.</div></details>
+  <details class="inspector-section" open><summary>Oldalelemek</summary><div id="elementProperties" class="empty">Itt szerkesztheted a kiválasztott oldal tartalmát.</div></details>
+  <details class="inspector-section"><summary>Kapcsolatok</summary><div id="connectionsList" class="empty">Nincs kiválasztott oldal.</div></details>
+  <details class="inspector-section"><summary>HUD</summary>
    <label class="check"><input id="hudBack" type="checkbox"> Vissza gomb</label>
    <label class="check"><input id="hudHome" type="checkbox"> Kezdőlap gomb</label>
    <label class="check"><input id="hudArrows" type="checkbox"> Irányjelzők</label>
    <label class="check"><input id="swipe" type="checkbox"> Irány szerinti húzás</label>
    <label class="check"><input id="showIndicator" type="checkbox"> Következő oldal jelzése</label>
-  </section>
-  <section><h2>Modul részletei</h2><div id="moduleDetails" class="empty">Válassz egy modult.</div></section>
+  </details>
+  <details class="inspector-section"><summary>Modul részletei</summary><div id="moduleDetails" class="empty">Válassz egy modult.</div></details>
  </aside>
 </div>
 <div id="previewModal" class="modal hidden"><div class="preview-head"><b>Mobil előnézet</b><button id="closePreview">Bezárás ✕</button></div><div class="device"><div id="previewContent" class="preview-content"></div></div></div>

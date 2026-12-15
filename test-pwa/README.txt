@@ -1,0 +1,1 @@
+Upload to HTTPS hosting such as GitHub Pages. PWA requires HTTPS. Add app icons to manifest before public release.
