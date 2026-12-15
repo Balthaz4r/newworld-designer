@@ -1,0 +1,27 @@
+NEWWORLD DESIGNER · VOL07
+
+A VOL06 közvetlen folytatása. A meglévő node-vászon, kapcsolatok, modulkezelés, projektadatok és szerkesztési felépítés megmaradt; a módosítások a teljes oldalas háttérre, az alsó irányindikátorra és az oldalankénti HUD-láthatóságra korlátozódnak.
+
+ÚJ / MÓDOSÍTOTT FUNKCIÓK
+1. Teljes oldalas háttérkép: URL vagy a médiatárba feltöltött kép használható háttérként.
+2. A képelem „Beállítás teljes oldalas háttérképnek” művelete a kiválasztott képet háttérképpé alakítja, és eltávolítja a tartalmi képelemet, hogy ne jelenjen meg kétszer.
+3. Háttér illesztése: cover (teljes képernyő kitöltése) vagy contain; pozíció: közép/fent/lent/bal/jobb.
+4. Független alsó irányindikátor: széles, lapos, zöld, animált chevron-jel. Nincs rajta szöveg, keret, gombfelirat vagy nyíl-ikon.
+5. Az indikátor oldalanként ki/be kapcsolható; színe, szélessége, magassága, alsó távolsága és pulzálása állítható.
+6. A navigációs HUD gombjai oldalanként külön engedélyezhetők. Alapértelmezésben nem jelennek meg, így a nyitóoldal letisztult Figma-kompozíció maradhat.
+7. A fejléc verziójelzése: VOL07.
+8. Az exportált PWA ugyanazt a teljes oldalas háttérképet és indikátort használja, mint az előnézet.
+
+MEGŐRZÖTT
+- A VOL06 node-vászon és oldalkapcsolati modell.
+- A VOL06 előnézeti szerkesztés és oldalkiválasztás.
+- A meglévő tartalmi képek, videók, gombok és modulok kezelése.
+- A meglévő IndexedDB projektmentés és projekt JSON import/export.
+
+ELLENŐRZÉS
+- JavaScript szintaktikai ellenőrzés: sikeres.
+- ZIP integritásellenőrzés: sikeres.
+- A teljes böngészős interakciós teszt nem igazolt; ezért ezt a kiadást nem jelöljük teljes körűen böngészőteszteltnek.
+
+MENTÉSI MEGJEGYZÉS
+A jelenlegi Mentés az IndexedDB böngésző-adatbázisba ment. Ez ugyanabban a böngészőben/profilban marad elérhető, nem valódi felhőszinkron és nem automatikusan másik PC-ről elérhető. A projekt JSON export/import hordozható biztonsági mentést ad. Valódi online, több eszközös tároláshoz később külön felhőszolgáltatás szükséges.

@@ -1,7 +1,7 @@
-# NewWorld Designer VOL06
+# NewWorld Designer · VOL07
 
-A VOL06 a VOL05 javított folytatása. Csomagold ki a teljes ZIP tartalmát a projekt gyökérmappájába úgy, hogy a mappastruktúra megmaradjon. A meglévő `.git` mappát ne töröld és ne írd felül.
+A VOL06 folytatása. A kiadás a teljes oldalas háttérképet, az önálló alsó irányindikátort, az oldalanként kapcsolható navigációs HUD-ot és a VOL07 fejlécverziót adja hozzá.
 
-A részletes változáslista és az ismert korlátok: `VOL06_CHANGELOG_HU.txt`.
+Indítás: a mappa `index.html` fájlját helyi webszerveren vagy GitHub Pages-en keresztül nyisd meg.
 
-A PWA gyártás ZIP csomagot készít; a telepíthető PWA közzétételéhez HTTPS tárhelyre kell feltölteni.
+Részletes változások: `VOL07_CHANGELOG_HU.txt`.

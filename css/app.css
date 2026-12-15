@@ -18,3 +18,12 @@
 .style-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.style-grid label{min-width:0}.style-grid input[type=color]{height:34px;padding:2px}
 @media(max-width:1050px){.modal{inset:58px 0 0 215px}.right{display:block;position:relative;z-index:16}.device{height:calc(100% - 42px)}}
 @media(max-width:680px){.modal{inset:100px 0 0 0;background:#080b10e8}.right{display:none}}
+
+/* VOL07: full-bleed page backgrounds and independent bottom direction marker */
+.runtime-page{position:relative;min-height:100%;height:100%;padding:0 0 0;background-size:cover;background-position:center center;background-repeat:no-repeat;overflow:auto}
+.runtime-page>p,.runtime-page>.runtime-action,.runtime-page>img,.runtime-page>video,.runtime-page>hr{position:relative;z-index:1}
+.direction-guide-bar{position:absolute!important;z-index:8;left:50%;bottom:var(--guide-bottom,18px);transform:translateX(-50%);width:var(--guide-width,68%);height:var(--guide-height,22px);min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--guide-color,#55e99b)!important;clip-path:polygon(0 0,50% 42%,100% 0,100% 38%,50% 100%,0 38%);opacity:.9;box-shadow:0 0 18px color-mix(in srgb,var(--guide-color,#55e99b) 55%,transparent);animation:guideBarPulse 1.8s ease-in-out infinite}
+.direction-guide-bar.no-animation{animation:none}
+@keyframes guideBarPulse{0%,100%{opacity:.68;filter:brightness(.92)}50%{opacity:1;filter:brightness(1.25);box-shadow:0 0 26px color-mix(in srgb,var(--guide-color,#55e99b) 70%,transparent)}}
+#pageProperties h3{font-size:11px;letter-spacing:.7px;color:#c5d0e0;margin:12px 0 6px}
+#pageProperties hr{border:0;border-top:1px solid #3c485b;margin:12px 0}
