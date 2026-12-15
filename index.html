@@ -7,11 +7,11 @@
 </head>
 <body>
 <header class="bar">
- <div class="logo">NEW<span>WORLD</span><small> DESIGNER · VOL08</small></div>
+ <div class="logo">NEW<span>WORLD</span><small> DESIGNER · VOL09</small></div>
  <div class="tools">
   <button id="newPage" class="accent">＋ Oldal</button><button id="connect">Kapcsolat</button>
   <button id="undo" title="Visszavonás">↶</button><button id="redo" title="Újra">↷</button>
-  <button id="save">Mentés</button><button id="projectExport">Projekt JSON</button><button id="projectImport">Betöltés</button>
+  <button id="save">Mentés</button><button id="projectExport" title="A teljes projekt letöltése JSON fájlként a számítógépre">Mentés gépre</button><button id="projectImport" title="Korábban mentett projektfájl betöltése erről a számítógépről">Betöltés gépről</button>
   <button id="preview">Előnézet</button><button id="pwaExport" class="accent">PWA gyártás</button>
  </div>
  <div id="status">Kész</div>
@@ -51,7 +51,10 @@
    <label class="check"><input id="hudHome" type="checkbox"> Kezdőlap gomb</label>
    <label class="check"><input id="hudArrows" type="checkbox"> Irányjelzők</label>
    <label class="check"><input id="swipe" type="checkbox"> Irány szerinti húzás</label>
-   <label class="check"><input id="showIndicator" type="checkbox"> Következő oldal jelzése</label>
+   <details class="sub-inspector" open><summary>Irányindikátorok</summary>
+    <label class="check"><input id="showIndicator" type="checkbox"> Kapcsolatok irányának grafikus jelzése</label>
+    <p class="note">A zöld jel a kapcsolódó következő oldalakat, a piros jel a visszautat mutatja mind a négy irányban.</p>
+   </details>
   </details>
   <details class="inspector-section"><summary>Modul részletei</summary><div id="moduleDetails" class="empty">Válassz egy modult.</div></details>
  </aside>

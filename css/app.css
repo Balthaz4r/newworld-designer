@@ -50,3 +50,17 @@
 .sub-inspector>summary{list-style:none;cursor:pointer;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#b9c7dc;padding:7px 0}
 .sub-inspector>summary::-webkit-details-marker{display:none}
 .sub-inspector>summary:after{content:'＋';float:right}.sub-inspector[open]>summary:after{content:'−'}
+
+
+/* VOL09: fit the exact project ratio inside the preview viewport without page scrolling */
+.device{overflow:hidden;flex:0 0 auto;min-height:0}
+.preview-content{box-sizing:border-box;width:100%;height:100%;overflow:hidden!important;overscroll-behavior:none}
+.runtime-page{box-sizing:border-box;width:100%;height:100%;min-height:0;overflow:hidden!important;padding:0!important}
+
+/* VOL09: directional guide protocol — one green outgoing guide and one red return guide per link */
+.direction-guide-bar{z-index:20;position:absolute!important;display:block!important;pointer-events:auto!important;border:0!important;border-radius:0!important;margin:0!important;padding:0!important;opacity:.5!important}
+.direction-guide-bar.guide-down{left:50%!important;top:auto!important;bottom:var(--guide-bottom,18px)!important;transform:translateX(-50%)!important;width:var(--guide-width,68%)!important;height:var(--guide-height,22px)!important;clip-path:polygon(0 0,50% 42%,100% 0,100% 38%,50% 100%,0 38%)}
+.direction-guide-bar.guide-up{left:50%!important;top:var(--guide-bottom,18px)!important;bottom:auto!important;transform:translateX(-50%)!important;width:var(--guide-width,68%)!important;height:var(--guide-height,22px)!important;clip-path:polygon(0 62%,50% 0,100% 62%,100% 100%,50% 38%,0 100%)}
+.direction-guide-bar.guide-right{right:12px!important;left:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:var(--guide-height,22px)!important;height:var(--guide-width,68%)!important;clip-path:polygon(0 0,62% 0,100% 50%,62% 100%,0 100%,38% 50%)}
+.direction-guide-bar.guide-left{left:12px!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:var(--guide-height,22px)!important;height:var(--guide-width,68%)!important;clip-path:polygon(38% 0,100% 0,62% 50%,100% 100%,38% 100%,0 50%)}
+.direction-guide-bar.reverse-guide{background:#f06470!important;box-shadow:0 0 18px #f0647077!important}

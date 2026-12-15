@@ -1,0 +1,21 @@
+NEWWORLD DESIGNER – VOL09
+Dátum: 2026-12-15
+Alap: VOL08 (közvetlen folytatás)
+
+Változások:
+1. Mobil előnézet: a projekt pageWidth/pageHeight méretarányát pontosan követi, a készülékkeret a rendelkezésre álló helyhez méreteződik. Az előnézeti oldal fix képernyőméretű, rejtett túlcsordulással; nincs belső oldalscroll.
+2. Irányindikátor-protokoll: minden kimenő kapcsolat külön zöld indikátort kap a kapcsolat irányának megfelelő képernyőszélen. Minden bejövő kapcsolat külön piros visszaindikátort kap az ellenkező oldalon. Mind a négy irány támogatott.
+3. Az irányindikátor kapcsoló a projekt HUD beállításával együtt vezérli az előnézetet és az exportált PWA-t.
+4. Az irányindikátorok jobb oldali HUD panelen külön összecsukható al-szekcióba kerültek.
+5. A projektfájl-műveletek egyértelműbb neveket kaptak: „Mentés gépre” JSON fájlként letölti a teljes projektet; „Betöltés gépről” visszatölti ezt a fájlt másik böngészőben vagy gépen.
+
+Megőrzött működés:
+- VOL08 node-vászon, kapcsolatok, oldal- és média szerkesztés, projektméret-beállítás, helyi IndexedDB mentés és automatikus visszatöltés.
+- A meglévő mentés továbbra is helyi böngészőmentés; a JSON fájl a hordozható biztonsági másolat.
+
+Ellenőrzés:
+- JavaScript szintaktikai ellenőrzés.
+- HTML szerkezeti feldolgozás.
+- ZIP integritásellenőrzés.
+- Export-runtime indikátor- és fix képernyő stílusának statikus ellenőrzése.
+- Teljes böngészős interakciós teszt nem történt; ezt a kiadás nem állítja.
