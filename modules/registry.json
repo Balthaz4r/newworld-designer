@@ -1,13 +1,1 @@
-{
-  "schema": 1,
-  "modules": [
-    {
-      "id": "nw.callout",
-      "file": "examples/callout.json"
-    },
-    {
-      "id": "nw.divider",
-      "file": "examples/divider.json"
-    }
-  ]
-}
+{"schema":1,"modules":[{"id":"nw.callout","file":"examples/callout.json"},{"id":"nw.divider","file":"examples/divider.json"}]}
