@@ -1,0 +1,29 @@
+NEWWORLD DESIGNER – VOL05
+
+ALAP
+A VOL05 a korábban elérhető VOL02 stabil forrására épül. A VOL03/VOL04 forrása nem volt elérhető a vizsgálatkor, ezért azok állítólagos javításait nem lehetett átvenni vagy igazolni.
+
+A VOL05-BEN TÉNYLEGESEN MÓDOSÍTVA
+1. Jobb oldali panel: a HUD checkbox sorok többé nem a teljes szélességű grid label szabályt öröklik; a jelölő és a felirat egy sorban, egymás mellett jelenik meg.
+2. Médiaelemek szerkesztése: kép/GIF/videó esetén állítható szélesség (25/50/75/100%), magasság, igazítás (bal/közép/jobb) és illesztés (contain/cover).
+3. Az új média-beállításokat a mobil előnézet és a PWA-export renderelése is figyelembe veszi.
+4. Megszűnt az előnézet megnyitásakor ismételten hozzáadott, duplikált kattintáskezelő.
+
+ELLENŐRZÉS
+- A módosított JavaScript fájlok Node szintaktikai ellenőrzése sikeres.
+- A forrásfájlok egymásra hivatkozásait és a módosított média-mezők nevét ellenőriztük.
+- A teljes böngészős interakciós teszt és a telepített PWA tesztje NEM történt meg. Ezért ezek működését nem állítjuk teszteltnek.
+
+A KORÁBBAN ÍGÉRT, DE EBBEN A VOL05-BEN MÉG NEM MEGVALÓSÍTOTT / NEM IGAZOLT FELADATOK
+- VOL03 renderelési javításának átvétele (a VOL03 forrása hiányzott).
+- Teljes képernyős képmegjelenítés és szabad pozicionálás/drag szerkesztés.
+- Irányjelző nyilak egyedi áttetsző zöld/vörös vizuális rendszere.
+- Előnézeti oldalak teljes szerkesztése és minden navigációs interakció ellenőrzése.
+- Görgetési/irányfüggő átmenetek, parallax és animációk.
+- Undo/Redo gépelésre és node-mozgatásra.
+- Service Worker frissítési folyamat teljes körű javítása és ellenőrzése.
+- PWA-ikonok kezelése, Base64 média- és modul-export teljes ellenőrzése.
+- Mobilos lapozás és az összes navigációs irány teljes tesztje.
+
+FONTOS
+Ez egy valós, korlátozott javításokat tartalmazó VOL05 build, nem a teljes korábban ígért hibajegyzék lezárása. A hiányzó tételeket nem jelöltük késznek.
