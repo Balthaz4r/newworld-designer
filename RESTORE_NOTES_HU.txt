@@ -1,0 +1,19 @@
+NEWWORLD DESIGNER – VOL02 STABIL ALAP
+
+Ez a csomag a feltöltött NewWorld_Designer_Full(1).zip (VOL02) forrását tartalmazza változatlanul.
+A célja a korábbi, rácsot tartalmazó Designer-verzió visszaállítása, nem új funkciók bevezetése.
+
+FONTOS:
+- A VOL02 index.html fájljában a vászon <main id="stage" class="stage"> osztályt kapott.
+- A VOL02 CSS .stage és .stage.no-grid szabályai ehhez illeszkednek.
+- A gridToggle a .no-grid osztályt kapcsolja.
+- A későbbi Designer 2 csomagból nem emeltünk át fájlokat, mert annak több funkciója összevonásra/átalakításra került, és visszafelé kompatibilitása nem igazolt.
+
+Visszaállítás GitHub Desktophoz:
+1. A jelenlegi repository tartalmáról készíts külön másolatot.
+2. A repository gyökerében a meglévő Designer-fájlokat cseréld a ZIP-ben lévő NewWorld_Designer_Full mappa TARTALMÁVAL.
+3. A repository .git mappáját ne töröld és ne cseréld.
+4. Commit előtt ellenőrizd a Changes listát.
+5. Ezt a verziót csak GitHubra feltöltés után, böngészőben is ellenőrizd.
+
+Ez a csomag forrás-visszaállítás. Nem állítjuk róla, hogy a teljes VOL02 minden funkciója végigtesztelt lenne.
