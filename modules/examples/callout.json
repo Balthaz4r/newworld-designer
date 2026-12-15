@@ -1,0 +1,11 @@
+{
+  "id": "nw.callout",
+  "name": "Információs kártya",
+  "version": "1.0.0",
+  "type": "content",
+  "description": "Szöveges információs modul.",
+  "element": {
+    "type": "text",
+    "text": "Szerkeszthető információs kártya."
+  }
+}

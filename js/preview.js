@@ -1,0 +1,11 @@
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export class Preview{
+ constructor(modal,screen){this.modal=modal;this.screen=screen}
+ open(p){this.project=p;this.stack=[];this.modal.classList.remove('hidden');this.draw(p.home||p.pages[0]?.id,false)}
+ draw(id,push=true){const p=this.project.pages.find(x=>x.id===id);if(!p)return;if(push&&this.current)this.stack.push(this.current);this.current=id;
+ this.screen.innerHTML=`<section class="runtime-page" style="background-color:${p.bg}">${p.content.map(c=>this.element(c)).join('')}</section>`;
+ this.screen.querySelectorAll('[data-target],[data-url]').forEach(b=>b.onclick=()=>{if(b.dataset.target)this.draw(b.dataset.target);else if(b.dataset.url)window.open(b.dataset.url,'_blank','noopener')});
+ const out=this.project.links.filter(l=>l.from===id);const h=document.createElement('nav');h.className='runtime-hud';h.innerHTML=(this.project.hud.back?'<button data-back>←</button>':'<span></span>')+(this.project.hud.home?'<button data-home>⌂</button>':'')+(this.project.hud.arrows?out.map(l=>`<button data-next="${l.to}">${({right:'→',left:'←',up:'↑',down:'↓'}[l.direction])}</button>`).join(''):'');this.screen.append(h);
+ h.querySelector('[data-back]')?.addEventListener('click',()=>{const prev=this.stack.pop();if(prev)this.draw(prev,false)});h.querySelector('[data-home]')?.addEventListener('click',()=>{this.stack=[];this.draw(this.project.home,false)});h.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>this.draw(b.dataset.next));this.screen.scrollTop=0}
+ element(c){if(c.type==='text')return`<p>${esc(c.text).replace(/\n/g,'<br>')}</p>`;if(['image','gif'].includes(c.type))return c.url?`<img src="${esc(c.url)}" alt="${esc(c.alt)}">`:'';if(c.type==='video')return c.url?`<video controls playsinline src="${esc(c.url)}"></video>`:'';if(c.type==='button')return`<button data-target="${c.target}" data-url="${esc(c.url)}">${esc(c.label)}</button>`;if(c.type==='divider')return'<hr>';return''}
+}

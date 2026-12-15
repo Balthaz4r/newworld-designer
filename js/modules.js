@@ -1,0 +1,9 @@
+import {DB,} from './db.js';
+const BUILT=[{id:'nw.callout',name:'Információs kártya',version:'1.0.0',type:'content',description:'Alap szöveges tartalmi modul.',element:{type:'text',text:'Szerkeszthető információs kártya.'}},{id:'nw.divider',name:'Vizuális elválasztó',version:'1.0.0',type:'content',description:'Egyszerű elválasztó.',element:{type:'divider'}}];
+export class Modules{
+ constructor(list,details,insert){Object.assign(this,{list,details,insert});this.items=[]}
+ async init(){let saved=await DB.modules(),remote=[];try{const r=await fetch('./modules/registry.json',{cache:'no-store'});if(r.ok){const reg=await r.json();for(const m of reg.modules||[]){const q=await fetch('./modules/'+m.file,{cache:'no-store'});if(q.ok)remote.push(await q.json())}}}catch(e){console.info('Registry not available',e)}const map=new Map();[...BUILT,...remote,...saved].forEach(m=>map.set(m.id,m));this.items=[...map.values()];this.render()}
+ render(){this.list.innerHTML=this.items.map(m=>`<div class="module" draggable="true" data-id="${m.id}"><span>${m.name}<br><small>${m.type} · v${m.version}</small></span>⠿</div>`).join('');this.list.querySelectorAll('[data-id]').forEach(el=>{const m=this.items.find(x=>x.id===el.dataset.id);el.onclick=()=>this.info(m);el.ondragstart=e=>e.dataTransfer.setData('text/newworld-module',m.id)})}
+ info(m){this.details.innerHTML=`<b>${m.name}</b><p class="note">${m.description||''}</p><small>${m.id} · ${m.version}</small><button id="putModule">Elhelyezés</button>`;this.details.querySelector('#putModule').onclick=()=>this.insert(m)}
+ async install(m){if(!m.id||!m.name||!m.version||!m.type||!m.element)throw Error('Hiányos modul: id, name, version, type és element szükséges.');if(!['content','hud','effect','navigation','media'].includes(m.type))throw Error('Nem támogatott modultípus.');await DB.putModule(m);this.items=this.items.filter(x=>x.id!==m.id);this.items.push(m);this.render()}
+}

@@ -1,0 +1,10 @@
+{
+  "id": "nw.divider",
+  "name": "Vizuális elválasztó",
+  "version": "1.0.0",
+  "type": "content",
+  "description": "Elválasztó vonal.",
+  "element": {
+    "type": "divider"
+  }
+}
