@@ -8,14 +8,14 @@ import {exportPWA} from './export.js';
 const $=s=>document.querySelector(s);let project=freshProject(),selected=null,undoStack=[],redoStack=[],connecting=null;
 const canvas=new Canvas({stage:$('#stage'),world:$('#world'),nodes:$('#nodes'),svg:$('#wires'),zoom:$('#zoomText')},{onSelect:select,onMove:(id,pos)=>{const p=project.pages.find(x=>x.id===id);if(p){p.x=pos.x;p.y=pos.y}} ,onConnect:connectNode});
 const editor=new Editor($('#pageProperties'),$('#elementProperties'),$('#connectionsList'),mutate,select);
-const preview=new Preview($('#previewModal'),$('#previewContent'));
+const preview=new Preview($('#previewModal'),$('#previewContent'));preview.onNavigate=id=>{selected=id;render()};
 const modules=new Modules($('#moduleList'),$('#moduleDetails'),insertModule);
 function status(s){$('#status').textContent=s}
 function snap(){undoStack.push(copy({project,selected}));if(undoStack.length>100)undoStack.shift();redoStack=[];updateHistory()}
 function mutate(fn){snap();fn(project.pages.find(p=>p.id===selected),project);render()}
 function updateHistory(){$('#undo').disabled=!undoStack.length;$('#redo').disabled=!redoStack.length}
 function select(id){selected=id;render()}
-function render(){canvas.render(project,selected);editor.render(project,project.pages.find(p=>p.id===selected));sync();updateHistory()}
+function render(){canvas.render(project,selected);editor.render(project,project.pages.find(p=>p.id===selected));sync();updateHistory();preview.refresh()}
 function sync(){const map={projectName:'projectName',appName:'appName',shortName:'shortName',description:'description',theme:'theme',background:'background'};Object.entries(map).forEach(([id,k])=>$('#'+id).value=project[k]??'');Object.entries({hudBack:'back',hudHome:'home',hudArrows:'arrows',swipe:'swipe',showIndicator:'indicator'}).forEach(([id,k])=>$('#'+id).checked=!!project.hud[k])}
 function addPage(){snap();const p=newPage(260+Math.random()*180,190+Math.random()*180);project.pages.push(p);if(!project.home)project.home=p.id;selected=p.id;render()}
 function connectNode(id){if(!connecting){connecting=id;status('Most válaszd ki a kapcsolat céloldalát.');return}if(connecting===id){connecting=null;status('Kapcsolat megszakítva.');return}const a=project.pages.find(x=>x.id===connecting),b=project.pages.find(x=>x.id===id);snap();project.links.push({id:uid(),from:a.id,to:b.id,direction:direction(a,b)});connecting=null;canvas.mode=false;$('#connect').classList.remove('accent');render();status('Kapcsolat elkészült.')}
@@ -38,7 +38,7 @@ for(const [id,key] of Object.entries({hudBack:'back',hudHome:'home',hudArrows:'a
 $('#assetUpload').onchange=async e=>{if(!selected){alert('Előbb válassz oldalt.');return}for(const f of [...e.target.files]){const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});snap();const type=f.type.startsWith('video/')?'video':f.type==='image/gif'?'gif':'image';project.pages.find(p=>p.id===selected).content.push({id:uid(),type,url:data,alt:f.name});}render();e.target.value='';status('Média hozzáadva a projekthez.')};
 $('#moduleUpload').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await modules.install(JSON.parse(await f.text()));status('Modul telepítve.')}catch(err){alert('Modulhiba: '+err.message)}e.target.value=''};
 $('#stage').addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('text/newworld-module'))e.preventDefault()});$('#stage').addEventListener('drop',e=>{const id=e.dataTransfer.getData('text/newworld-module'),m=modules.items.find(x=>x.id===id);if(m)insertModule(m)});
-$('#preview').onclick=()=>preview.open(project);
+$('#preview').onclick=()=>preview.open(project,selected);
 $('#closePreview').onclick=()=>$('#previewModal').classList.add('hidden');
 $('#pwaExport').onclick=async()=>{try{project.updated=new Date().toISOString();await exportPWA(project);status('PWA csomag elkészült.')}catch(e){alert(e.message)}};
 async function init(){await modules.init();const saved=await DB.get('project');if(saved){project=saved;selected=project.home||project.pages[0]?.id||null}else addPage();render()}

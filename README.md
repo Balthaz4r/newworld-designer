@@ -1,13 +1,7 @@
-# NewWorld Designer – VOL05
+# NewWorld Designer VOL06
 
-A VOL05 a VOL02 stabil forrására épülő javító kiadás.
+A VOL06 a VOL05 javított folytatása. Csomagold ki a teljes ZIP tartalmát a projekt gyökérmappájába úgy, hogy a mappastruktúra megmaradjon. A meglévő `.git` mappát ne töröld és ne írd felül.
 
-Fő változások:
-- jobb oldali HUD-vezérlők helyes, vízszintes elrendezése;
-- médiaelemek szélesség-, magasság-, igazítás- és illesztésbeállításai;
-- a beállítások megjelenítése az előnézetben és a PWA-exportban;
-- duplikált előnézeti kattintáskezelő eltávolítása.
+A részletes változáslista és az ismert korlátok: `VOL06_CHANGELOG_HU.txt`.
 
-A részletes változás- és hiánylista a `VOL05_CHANGELOG_HU.txt` fájlban található.
-
-A JavaScript szintaktikai ellenőrzése sikeres. Teljes böngészős és telepített PWA teszt még nem történt, ezért a csomag kiadása előtt ilyen teszt szükséges.
+A PWA gyártás ZIP csomagot készít; a telepíthető PWA közzétételéhez HTTPS tárhelyre kell feltölteni.

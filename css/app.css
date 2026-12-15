@@ -7,3 +7,14 @@
 .right section{min-width:0}
 .right .card,.right label{max-width:100%}
 .right input,.right select,.right textarea{min-width:0}
+/* VOL06: preview remains visible beside the editable inspector */
+.modal{inset:58px 320px 0 250px;background:#080b1070;z-index:15;justify-content:flex-start;padding:12px;gap:8px;backdrop-filter:blur(2px)}
+.preview-head{width:min(420px,100%);flex:0 0 auto}.device{width:min(390px,100%);height:calc(100% - 42px);max-height:820px;min-height:320px}
+.preview-content{background:#10141d}.runtime-action{background:var(--btn-bg)!important;color:var(--btn-color)!important;border-radius:var(--btn-radius)!important;font-size:var(--btn-size)!important}
+.direction-guides{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:8px}
+.direction-guide{pointer-events:auto;display:flex;align-items:center;gap:6px;border:1px solid #6fda9a!important;background:#123d2dcc!important;color:#c9ffdc!important;border-radius:24px!important;padding:7px 10px!important;animation:guidePulse 1.8s ease-in-out infinite;box-shadow:0 0 0 0 #5ee69a88}
+.direction-guide span{font-size:22px;line-height:1}.direction-guide small{font-size:10px;max-width:90px}.direction-guide.up{align-self:flex-start}.direction-guide.down{align-self:flex-end}.direction-guide.left{margin-right:auto}.direction-guide.right{margin-left:auto}
+@keyframes guidePulse{0%,100%{box-shadow:0 0 0 0 #5ee69a66;opacity:.82}50%{box-shadow:0 0 0 8px #5ee69a00;opacity:1}}
+.style-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.style-grid label{min-width:0}.style-grid input[type=color]{height:34px;padding:2px}
+@media(max-width:1050px){.modal{inset:58px 0 0 215px}.right{display:block;position:relative;z-index:16}.device{height:calc(100% - 42px)}}
+@media(max-width:680px){.modal{inset:100px 0 0 0;background:#080b10e8}.right{display:none}}

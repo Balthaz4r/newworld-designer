@@ -1,0 +1,22 @@
+NEWWORLD DESIGNER – VOL06
+
+A VOL06 a VOL05 forrásán alapul, az előző funkciókat megtartva.
+
+A FELHASZNÁLÓI TESZT ALAPJÁN JAVÍTVA
+1. Az előnézet megnyitásakor az aktuálisan kijelölt oldal jelenik meg; nem kényszeríti vissza a kezdőoldalt.
+2. Az előnézetben történő oldalváltás frissíti a kijelölt oldalt és a jobb oldali szerkesztőpanelt is.
+3. Az előnézet már nem takarja el a bal és jobb oldali paneleket. A középső vászon helyén jelenik meg, így a telefonképet és a szerkesztési beállításokat egyszerre lehet látni.
+4. A jobb oldali panelen végzett módosítások élőben frissítik az előnézetet.
+5. A gomboknál szerkeszthető a felirat, céloldal, külső URL, háttérszín, feliratszín, sarokkerekítés és betűméret.
+6. A kapcsolatok irányaihoz pulzáló, grafikus továbbhaladási ajánlások jelennek meg az előnézetben, ha a „Következő oldal jelzése” be van kapcsolva.
+7. A node-kártyák nem írják ki a feltöltött média Base64-adatát; helyette „Kép”, „GIF” vagy „Videó” felirat látható.
+8. A PWA-export a gombok megadott stílusát és az irányajánlásokat is átveszi.
+
+ELLENŐRZÉS
+- node --check sikeres: main.js, editor.js, preview.js, canvas.js, export.js, model.js.
+- A teljes ZIP-fájl újra létrehozva és integritásellenőrzéssel ellenőrizve.
+- Valós, teljes böngészős végponttól végpontig tesztet és telepített PWA tesztet nem állítunk késznek. Ezeket a felhasználói környezetben még ellenőrizni kell.
+
+ISMERT KORLÁT
+- A képek és gombok beállításai a jobb oldali panelről szerkeszthetők élő előnézettel; a vásznon közvetlen, húzással történő szabad pozicionálás még nincs megvalósítva.
+- A VOL03 renderelési javításainak átvétele továbbra sem igazolható, mert a VOL03 forráscsomag nem volt elérhető.
