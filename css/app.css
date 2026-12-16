@@ -64,6 +64,3 @@
 .direction-guide-bar.guide-right{right:12px!important;left:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:var(--guide-height,22px)!important;height:var(--guide-width,68%)!important;clip-path:polygon(0 0,62% 0,100% 50%,62% 100%,0 100%,38% 50%)}
 .direction-guide-bar.guide-left{left:12px!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:var(--guide-height,22px)!important;height:var(--guide-width,68%)!important;clip-path:polygon(38% 0,100% 0,62% 50%,100% 100%,38% 100%,0 50%)}
 .direction-guide-bar.reverse-guide{background:#f06470!important;box-shadow:0 0 18px #f0647077!important}
-
-/* VOL10: side guides use the same physical length as the top/bottom guides */
-.direction-guide-bar.guide-right,.direction-guide-bar.guide-left{width:var(--guide-height,22px)!important;height:var(--guide-length,265px)!important;max-height:var(--guide-length,265px)!important}

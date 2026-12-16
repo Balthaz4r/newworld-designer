@@ -20,16 +20,15 @@ export class Preview{
   guide.style.setProperty('--guide-color',color);
   guide.style.setProperty('--guide-width',`${Math.max(10,Math.min(100,Number(cfg.width)||68))}%`);
   guide.style.setProperty('--guide-height',`${Math.max(6,Math.min(80,Number(cfg.height)||22))}px`);
-  guide.style.setProperty('--guide-length',`${Math.round(this.screen.clientWidth*Math.max(10,Math.min(100,Number(cfg.width)||68))/100)}px`);
-  guide.style.opacity=String(Math.max(5,Math.min(100,Number(cfg.opacity??50)))/100);
+  guide.style.opacity='.5';
   guide.onclick=()=>this.draw(target);
   this.screen.append(guide);
  };
  if(cfg.enabled!==false&&this.project.hud?.indicator!==false){
   out.forEach(l=>makeGuide(directionOf(l),cfg.color||'#55e99b',l.to,'next'));
-  incoming.forEach(l=>makeGuide(opposite(directionOf(l)),cfg.backColor||'#f06470',l.from,'back'));
+  incoming.forEach(l=>makeGuide(opposite(directionOf(l)),'#f06470',l.from,'back'));
  }
  this.screen.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>this.draw(b.dataset.next));this.screen.scrollTop=0}
- mediaStyle(c){const w=Math.max(1,Math.min(100,Number(c.width)||100));const fit=c.fit||'contain';const h=fit==='cover'?'height:100%;':fit==='height'?'height:100%;width:auto;':Number(c.height)>0?`height:${Math.min(3000,Number(c.height))}px;`:'';const fitWidth=fit==='width'?'width:100%;height:auto;':'';const x=Math.max(0,Math.min(100,Number(c.x)||0)),y=Math.max(0,Math.min(100,Number(c.y)||0));return `position:absolute;left:${x}%;top:${y}%;display:block;width:${fit==='height'?'auto':fitWidth?'100%':w+'%'};${fitWidth}${h}object-fit:${fit==='cover'?'cover':fit==='fill'?'fill':'contain'};object-position:${c.objectPosition||'center center'};margin:0;max-width:100%;border-radius:12px;`}
+ mediaStyle(c){const w=Math.max(1,Math.min(100,Number(c.width)||100));const h=Number(c.height)>0?`height:${Math.min(3000,Number(c.height))}px;`:'';const x=Math.max(0,Math.min(100,Number(c.x)||0)),y=Math.max(0,Math.min(100,Number(c.y)||0));return `position:absolute;left:${x}%;top:${y}%;display:block;width:${w}%;${h}object-fit:${c.fit==='cover'?'cover':c.fit==='fill'?'fill':'contain'};object-position:${c.objectPosition||'center center'};margin:0;max-width:100%;border-radius:12px;`}
  element(c){if(c.type==='text')return`<p>${esc(c.text).replace(/\n/g,'<br>')}</p>`;if(['image','gif'].includes(c.type))return c.url?`<img style="${this.mediaStyle(c)}" src="${esc(c.url)}" alt="${esc(c.alt)}">`:'';if(c.type==='video')return c.url?`<video style="${this.mediaStyle(c)}" controls playsinline src="${esc(c.url)}"></video>`:'';if(c.type==='button')return`<button class="runtime-action" style="--btn-bg:${esc(c.bg||'#687fe9')};--btn-color:${esc(c.color||'#ffffff')};--btn-radius:${Math.max(0,Number(c.radius??9))}px;--btn-size:${Math.max(10,Math.min(24,Number(c.fontSize)||15))}px" data-target="${esc(c.target)}" data-url="${esc(c.url)}">${esc(c.label||'Gomb')}</button>`;if(c.type==='divider')return'<hr>';return''}
 }
