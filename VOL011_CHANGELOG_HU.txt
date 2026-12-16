@@ -1,0 +1,28 @@
+NEWWORLD DESIGNER – VOL011
+Alap: VOL010, közvetlen folytatás.
+
+KÉPSZERKESZTÉS
+1. A teljes oldalas háttérmédia külön háttérrétegként jelenik meg. Kép, GIF és videó használható (feltöltött médiából a „Beállítás teljes oldalas háttérmédiának” művelettel, vagy URL megadásával).
+2. A háttér „Kitöltés” módja megtartja a képarányt, kitölti a teljes oldalt, és a túllógó részeket levágja. A „Teljes kép” mód a teljes képet mutatja.
+3. Háttérnagyítás 100–300%, X/Y kivágási pozíció és közvetlen húzásos pozicionálás a mobil előnézetben.
+4. A külön képrétegek a mobil előnézetben húzással mozgathatók. Kijelölés után négy sarokfogóval méretezhetők.
+5. Képarány-rögzítés kapcsoló és forgatás (fok) mező került a képréteg beállításaihoz.
+6. A képek/GIF-ek/videók megjelenítése a PWA exportban is megmarad; a háttérmédia exportban is külön réteg.
+
+INDIKÁTOROK
+1. A felső, alsó, bal és jobb indikátor külön összecsukható beállítási csoportot kapott.
+2. Irányonként külön beállítható a megjelenítés, a tovább- és visszaút színe, az átlátszóság, a hossz, a vastagság és a széltől mért távolság.
+3. Az átlátszóság 0–100% között működik; a pulzálás nem írja felül az opacity értéket.
+4. Az irányonkénti beállítások az előnézetben és az exportált PWA-ban is érvényesülnek.
+
+MEGŐRZÖTT FUNKCIÓK
+- VOL010 node-vászon, kapcsolatok, négyirányú navigáció, projektméretezés.
+- Helyi mentés, JSON Mentés gépre / Betöltés gépről.
+- A VOL010 ZIP külön, változatlan biztonsági alapként megmarad.
+
+ELLENŐRZÉS
+- Minden JavaScript forrásfájl `node --check` szintaktikai ellenőrzése.
+- HTML szerkezeti feldolgozás.
+- Exportált PWA ZIP létrehozása, kibontása és a benne lévő futtatókód szintaktikai ellenőrzése.
+- ZIP integritásellenőrzés.
+- Teljes, emberi böngészős vizuális/interakciós teszt nem történt; ezt a kiadás nem állítja.
