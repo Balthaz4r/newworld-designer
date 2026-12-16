@@ -8,7 +8,7 @@ import {exportPWA} from './export.js';
 const $=s=>document.querySelector(s);let project=freshProject(),selected=null,undoStack=[],redoStack=[],connecting=null;
 const canvas=new Canvas({stage:$('#stage'),world:$('#world'),nodes:$('#nodes'),svg:$('#wires'),zoom:$('#zoomText')},{onSelect:select,onMove:(id,pos)=>{const p=project.pages.find(x=>x.id===id);if(p){p.x=pos.x;p.y=pos.y}} ,onConnect:connectNode});
 const editor=new Editor($('#pageProperties'),$('#elementProperties'),$('#connectionsList'),mutate,select);
-const preview=new Preview($('#previewModal'),$('#previewContent'));preview.onNavigate=id=>{selected=id;render()};preview.onEditStart=()=>snap();preview.onEdit=()=>render();
+const preview=new Preview($('#previewModal'),$('#previewContent'));preview.onNavigate=id=>{selected=id;render()};
 const modules=new Modules($('#moduleList'),$('#moduleDetails'),insertModule);
 function status(s){$('#status').textContent=s}
 function snap(){undoStack.push(copy({project,selected}));if(undoStack.length>100)undoStack.shift();redoStack=[];updateHistory()}
