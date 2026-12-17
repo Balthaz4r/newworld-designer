@@ -1,0 +1,21 @@
+NEWWORLD DESIGNER – VOL010
+Alap: VOL09, közvetlen folytatás.
+
+Változások:
+1. Az irányindikátorok átlátszósága külön állítható 5–100% között.
+2. A továbbhaladás (zöld) és a visszaút (piros) színe külön állítható.
+3. A bal és jobb oldali indikátorok fizikai hossza a felső/alsó indikátor szélességi beállításából számolódik; nem nyúlnak végig a képernyő teljes magasságán.
+4. A képeknél új illesztési módok: szélességhez igazítás és magassághoz igazítás. A Cover a teljes oldal méretű keretet tölti ki, a Contain a teljes képet mutatja.
+5. A beállítások az előnézetben és az exportált PWA-ban is érvényesülnek.
+
+Megőrzött alapok:
+- VOL09 node-vászon, oldal-kapcsolatok, négyirányú navigáció, projektméretezés.
+- Helyi mentés és JSON Mentés gépre / Betöltés gépről.
+- A VOL09 csomag változatlanul megmarad.
+
+Ellenőrzés:
+- 8 JavaScript fájl szintaktikai ellenőrzése.
+- HTML szerkezeti feldolgozása.
+- ZIP integritásellenőrzése.
+- Az előnézeti és exportált indikátor-/képmódosítások statikus ellenőrzése.
+- Teljes böngészős interakciós teszt nem történt.

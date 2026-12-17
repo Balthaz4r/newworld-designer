@@ -1,12 +1,10 @@
-# NewWorld Designer VOL09
+# NewWorld Designer VOL010
 
-A VOL08 közvetlen folytatása. A részletes módosításokat a `VOL09_CHANGELOG_HU.txt` tartalmazza.
-
-Indítás: a projekt gyökerében található `index.html` megnyitása helyi webszerverről vagy GitHub Pages-ről.
+A VOL09 közvetlen folytatása. Részletek: `VOL010_CHANGELOG_HU.txt`.
 
 Projektmentés:
-- `Mentés`: mentés a böngésző helyi IndexedDB adatbázisába; ugyanabban a böngészőprofilban automatikusan visszatöltődik.
-- `Mentés gépre`: teljes projekt letöltése `.json` fájlként.
-- `Betöltés gépről`: korábban letöltött `.json` projekt visszatöltése, akár másik böngészőben vagy számítógépen.
+- Mentés: böngésző helyi IndexedDB tárhelye.
+- Mentés gépre: teljes projekt letöltése JSON fájlként.
+- Betöltés gépről: JSON projekt visszaállítása másik böngészőben/gépen.
 
-A JSON fájl tartalmazza a projektoldalakat, kapcsolatokat, médiatartalmakat és beállításokat.
+A PWA használatához HTTPS-es tárhely (pl. GitHub Pages) ajánlott.
